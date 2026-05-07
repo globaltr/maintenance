@@ -32,7 +32,7 @@
         --soft: #64748b;
         --line: #e2e8f0;
         --surface: #f8fafc;
-        --white: #ffffff;
+        --white: #eef2ff;
         --green: #22c55e;
       }
 
@@ -53,25 +53,98 @@
         padding: 88px 20px;
         position: relative;
         overflow-x: hidden;
+        background-image:
+          radial-gradient(
+            ellipse 80% 80% at 20% -10%,
+            rgba(165, 180, 252, 0.45) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 60% 60% at 80% 110%,
+            rgba(147, 197, 253, 0.4) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 50% 50% at 90% 20%,
+            rgba(196, 181, 253, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 5% 90%,
+            rgba(167, 243, 208, 0.2) 0%,
+            transparent 50%
+          );
       }
 
-      /* soft background tint */
+      /* animated orbs */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
+        pointer-events: none;
+        z-index: 0;
         background:
           radial-gradient(
-            ellipse 80% 55% at 50% -5%,
-            rgba(26, 86, 219, 0.07) 0%,
-            transparent 65%
+            ellipse 55% 45% at 15% 25%,
+            rgba(139, 92, 246, 0.13) 0%,
+            transparent 60%
           ),
           radial-gradient(
-            ellipse 55% 40% at 90% 100%,
-            rgba(26, 86, 219, 0.04) 0%,
+            ellipse 50% 40% at 85% 15%,
+            rgba(59, 130, 246, 0.15) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 75% 85%,
+            rgba(99, 179, 237, 0.18) 0%,
             transparent 60%
+          ),
+          radial-gradient(
+            ellipse 45% 45% at 10% 80%,
+            rgba(52, 211, 153, 0.12) 0%,
+            transparent 55%
           );
+        animation: driftBg 12s ease-in-out infinite alternate;
+      }
+
+      @keyframes driftBg {
+        0% {
+          opacity: 1;
+          transform: scale(1) translateY(0px);
+        }
+        50% {
+          opacity: 0.9;
+          transform: scale(1.04) translateY(-8px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0px);
+        }
+      }
+
+      /* dot grid overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(99, 102, 241, 0.18) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
         pointer-events: none;
+        z-index: 0;
+        mask-image: radial-gradient(
+          ellipse 70% 60% at 50% 50%,
+          black 30%,
+          transparent 80%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 70% 60% at 50% 50%,
+          black 30%,
+          transparent 80%
+        );
       }
 
       .wrap {
@@ -385,7 +458,9 @@
             Email Support
           </div>
           <div class="card-value">
-            <a href="mailto:sales@globaltravelbd.com">sales@globaltravelbd.com</a>
+            <a href="mailto:sales@globaltravelbd.com"
+              >sales@globaltravelbd.com</a
+            >
           </div>
         </div>
       </div>
